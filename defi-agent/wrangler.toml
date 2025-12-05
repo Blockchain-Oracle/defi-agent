@@ -1,0 +1,29 @@
+name = "defi-agent"
+main = "src/index.ts"
+compatibility_date = "2024-12-05"
+compatibility_flags = ["nodejs_compat"]
+
+# Route configuration for production
+# Deployed URL: https://defi-agent.blockchainoracle.workers.dev
+
+[durable_objects]
+bindings = [
+  { name = "AGENT", class_name = "DefiResearchAgent" }
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["DefiResearchAgent"]
+
+[vars]
+# DeFi MCP Server URL - Update to production URL after deploying defi-mcp
+DEFI_MCP_URL = "https://defi-mcp.blockchainoracle.workers.dev/sse"
+
+# Agent Configuration
+AGENT_NAME = "DeFi Research Agent"
+AGENT_VERSION = "1.0.0"
+
+# Note: Add secrets via wrangler:
+# wrangler secret put GOOGLE_GENERATIVE_AI_API_KEY
+# wrangler secret put ANTHROPIC_API_KEY (optional fallback)
+# wrangler secret put OPENAI_API_KEY (optional fallback)
